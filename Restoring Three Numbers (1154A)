@@ -1,0 +1,21 @@
+// Problem Name: Restoring Three Numbers (1154A)
+// Details: Find original numbers from an array of sums by identifying the maximum value.
+
+
+#include <stdio.h>
+int main() {
+    int x[4], max_val = 0;
+    printf("Enter 4 numbers (sums): ");
+    for(int i = 0; i < 4; i++) {
+        scanf("%d", &x[i]);
+        if(x[i] > max_val) max_val = x[i]; // Finding the total sum (max)
+    }
+    printf("The three original numbers are: ");
+    for(int i = 0; i < 4; i++) {
+        if(x[i] != max_val) {
+            printf("%d ", max_val - x[i]); // Subtracting each part from total sum
+        }
+    }
+    printf("\n");
+    return 0;
+}
